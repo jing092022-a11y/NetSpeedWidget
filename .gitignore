@@ -1,0 +1,6 @@
+# Personal runtime settings (window position, theme preference)
+settings.ini
+
+# Build output (optional: remove next line if you want to track prebuilt exe)
+*.pdb
+*.log
