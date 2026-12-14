@@ -1,5 +1,6 @@
-# Personal runtime settings (window position, theme preference)
+# Personal runtime settings & pet save data
 settings.ini
+pet_save.ini
 
 # Build output (optional: remove next line if you want to track prebuilt exe)
 *.pdb

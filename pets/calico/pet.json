@@ -1,0 +1,27 @@
+{
+  "id": "calico",
+  "name": "三花萌猫（20帧全动作版）",
+  "author": "NetSpeedWidget",
+  "frames": [
+    "idle",
+    "sleep",
+    "run1",
+    "run2",
+    "run3",
+    "run4",
+    "petted",
+    "eat",
+    "grab",
+    "alert",
+    "blink",
+    "groom",
+    "stretch",
+    "yawn",
+    "hurt",
+    "injured",
+    "fall",
+    "limp1",
+    "limp2",
+    "limp_jump"
+  ]
+}

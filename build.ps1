@@ -6,12 +6,18 @@ $outExe = Join-Path $dir "NetSpeedWidget.exe"
 $src = Join-Path $dir "NetSpeedWidget.cs"
 $manifest = Join-Path $dir "app.manifest"
 $icon = Join-Path $dir "app.ico"
+$petDir = Join-Path $dir "pets\calico"
 
-$iconArg = if (Test-Path $icon) { "/win32icon:$icon" } else { "" }
+$extraArgs = @()
+if (Test-Path $icon) { $extraArgs += "/win32icon:$icon" }
+foreach ($f in @("idle.png", "sleep.png", "run1.png", "run2.png", "run3.png", "run4.png", "petted.png", "eat.png", "grab.png", "alert.png", "blink.png", "groom.png", "stretch.png", "yawn.png", "hurt.png", "injured.png", "fall.png", "limp1.png", "limp2.png", "limp_jump.png")) {
+    $fp = Join-Path $petDir $f
+    if (Test-Path $fp) { $extraArgs += "/resource:$fp,calico_$f" }
+}
 
 & $csc /nologo /target:winexe /optimize+ /platform:anycpu `
     /win32manifest:$manifest `
-    $iconArg `
+    @extraArgs `
     /out:$outExe `
     /r:System.dll `
     /r:System.Core.dll `
